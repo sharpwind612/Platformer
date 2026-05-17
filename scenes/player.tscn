@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://cjnh66abymqgx" path="res://assets/sprites/knight.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://bvlvaxfud8j1v" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="AudioStream" uid="uid://b73vhv068d7g4" path="res://assets/sounds/jump.wav" id="3_qhqgy"]
+[ext_resource type="AudioStream" uid="uid://dt1vxby8hoop7" path="res://assets/sounds/hurt.wav" id="4_dqkch"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
 atlas = ExtResource("1_3vyb7")
@@ -178,10 +180,15 @@ script = ExtResource("1_g2els")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=268793088]
 position = Vector2(0, -12)
 sprite_frames = SubResource("SpriteFrames_tuyoq")
-animation = &"jump"
+animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.7704071
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=641948191]
 position = Vector2(0, -6)
 shape = SubResource("CircleShape2D_g2els")
+
+[node name="JumpSound" type="AudioStreamPlayer2D" parent="." unique_id=1231752426]
+stream = ExtResource("3_qhqgy")
+
+[node name="HurtSound" type="AudioStreamPlayer2D" parent="." unique_id=1120458841]
+stream = ExtResource("4_dqkch")
